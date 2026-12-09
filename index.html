@@ -75,6 +75,8 @@
   #hero .frame{position:absolute;inset:0;height:auto}
   #hero .frame img{object-position:100% 30%}
   #c1 .frame img{object-position:50% 12%}#c2 .frame img{object-position:50% 14%}#c3 .frame img{object-position:50% 24%}
+  /* desktop: zoomed-out wide renders made for the full-width band (Callie 9 Dec 2026); phone keeps the close crops */
+  @media (min-width:901px){#c1 .frame img,#c2 .frame img,#c3 .frame img{object-position:50% 50%}}
   #hero .wash{position:absolute;inset:0;z-index:1;background:radial-gradient(60% 70% at 12% 30%,rgba(251,247,240,.86) 0%,rgba(251,247,240,.6) 45%,rgba(251,247,240,0) 100%)}
   #hero .inner{display:flex;flex-direction:column;justify-content:flex-start;padding:15vh 32px 0;max-width:1344px}
   #hero .it{color:var(--ink)}
@@ -137,21 +139,6 @@
   .sign a.btn:hover{background:var(--champ)}
 
 
-  /* desktop concepts (Callie 9 Dec 2026): the renders were cropped to a wide band and lost the jewelry.
-     Picture shown whole at 3:2 on one side, words on the other, sides alternating. Phone keeps the stacked layout. */
-  @media (min-width:901px){
-    .shot{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:56px;max-width:1500px;margin:0 auto;padding:9vh 48px;min-height:100vh;min-height:100svh}
-    .shot .frame{height:auto;aspect-ratio:3/2;border-radius:3px}
-    .shot .frame img{object-position:50% 50% !important}
-    .shot .words{display:block;min-height:0;padding:0;margin:0;max-width:none}
-    .shot .words .line{margin-top:22px}
-    #c2 .frame{order:1}#c2 .words{order:2}
-    #c1 .frame{order:1}#c3 .frame{order:1}
-    #c1,#c3{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
-    #c1 .frame,#c3 .frame{order:2}#c1 .words,#c3 .words{order:1}
-    #c2{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
-    html.st .shot .frame{height:auto !important}html.st .shot .words{min-height:0 !important}html.st .shot{min-height:0 !important;height:auto !important}
-  }
   @media (max-width:900px){
     .frame{height:56vh;height:56svh}
     .words{min-height:0;padding:26px 32px 56px;display:block}
@@ -266,7 +253,7 @@
 
 <!-- 04 to 06 concepts -->
 <section class="slide shot" id="c1">
-  <div class="frame"><img src="img/c1.jpg" alt="Concept render: Callie tightening her harness before a jump, wearing Atolea" loading="lazy"><div class="cap">Concept render</div></div>
+  <div class="frame"><picture><source media="(min-width:901px)" srcset="img/c1-wide.jpg?v=5"><img src="img/c1.jpg" alt="Concept render: Callie tightening her harness before a jump, wearing Atolea" loading="lazy"></picture><div class="cap">Concept render</div></div>
   <div class="words">
     <div class="eyebrow r">01 · Jump day</div>
     <h2 class="r d1">A whole <span class="it">jump day.</span></h2>
@@ -275,7 +262,7 @@
 </section>
 
 <section class="slide shot" id="c2">
-  <div class="frame"><img src="img/c2.jpg" alt="Concept render: Callie outside a helicopter above the coast, wearing Atolea" loading="lazy"><div class="cap">Concept render</div></div>
+  <div class="frame"><picture><source media="(min-width:901px)" srcset="img/c2-wide.jpg?v=5"><img src="img/c2.jpg" alt="Concept render: Callie outside a helicopter above the coast, wearing Atolea" loading="lazy"></picture><div class="cap">Concept render</div></div>
   <div class="words">
     <div class="eyebrow r">02 · In the air</div>
     <h2 class="r d1">Up in <span class="it">the wind.</span></h2>
@@ -284,7 +271,7 @@
 </section>
 
 <section class="slide shot" id="c3">
-  <div class="frame"><img src="img/c3.jpg" alt="Concept render: Callie by the sea with wet hair after a swim, wearing Atolea" loading="lazy"><div class="cap">Concept render</div></div>
+  <div class="frame"><picture><source media="(min-width:901px)" srcset="img/c3-wide.jpg?v=5"><img src="img/c3.jpg" alt="Concept render: Callie by the sea with wet hair after a swim, wearing Atolea" loading="lazy"></picture><div class="cap">Concept render</div></div>
   <div class="words">
     <div class="eyebrow r">03 · Sky to sea</div>
     <h2 class="r d1">From the sky <span class="it">to the sea.</span></h2>
@@ -399,7 +386,7 @@
     $$('.shot .frame img').forEach(function(img){
       var s=img.closest('.slide');
       gsap.fromTo(img,{filter:'brightness(1.7) saturate(.5)'},{filter:'brightness(1) saturate(1)',ease:'none',scrollTrigger:{trigger:s,start:'top 88%',end:'top 22%',scrub:.6}});
-      gsap.fromTo(img,{scale:innerWidth>900?1.04:1.12,yPercent:innerWidth>900?0:-3},{scale:innerWidth>900?1:1.02,yPercent:innerWidth>900?0:3,ease:'none',scrollTrigger:{trigger:s,start:'top bottom',end:'bottom top',scrub:true}});
+      gsap.fromTo(img,{scale:1.12,yPercent:-3},{scale:1.02,yPercent:3,ease:'none',scrollTrigger:{trigger:s,start:'top bottom',end:'bottom top',scrub:true}});
     });
 
     addEventListener('load',function(){ScrollTrigger.refresh();onScroll()});
